@@ -1,22 +1,32 @@
-Complete the table below with your results.
+Portfolio Exercise Timing Results
 
-Please do not edit or remove table or section headings, as the autograder script uses these to
-locate the start and end of the table.
+Problem size: N = 10000
 
-Each row of the table will be split into columns using the Python "split()" method. Therefore,
-- fill in each column with values;
-- only use whitespace between columns;
-- do not add any non-numeric characters (which would cause the value to be read as zero);
-- do not worry if your columns are not perfectly aligned.
+1 thread
+Run 1: REPLACE_WITH_TIME
+Run 2: REPLACE_WITH_TIME
+Run 3: REPLACE_WITH_TIME
+Average: REPLACE_WITH_AVERAGE
 
-For the parallel speed-up S, please note that:
-- the time you should use is already output by the provided code;
-- take as the serial execution time the time output by the code when run with a single thread.
-  Hence, the speed-up for 1 thread in the table below must be 1.00.
+2 threads
+Run 1: REPLACE_WITH_TIME
+Run 2: REPLACE_WITH_TIME
+Run 3: REPLACE_WITH_TIME
+Average: REPLACE_WITH_AVERAGE
 
+4 threads
+Run 1: REPLACE_WITH_TIME
+Run 2: REPLACE_WITH_TIME
+Run 3: REPLACE_WITH_TIME
+Average: REPLACE_WITH_AVERAGE
 
-No. Threads:   Mean time (average of 3 runs) in seconds:        Parallel speed-up, S:
-============   =========================================        =====================
-1                                                                                                                 
-2                                                                                                          
-4                                                                                                                                
+Speed-up for 2 threads: REPLACE_WITH_1_THREAD_AVERAGE / REPLACE_WITH_2_THREAD_AVERAGE = REPLACE_WITH_SPEEDUP
+Speed-up for 4 threads: REPLACE_WITH_1_THREAD_AVERAGE / REPLACE_WITH_4_THREAD_AVERAGE = REPLACE_WITH_SPEEDUP
+
+The matrix-vector multiplication was parallelised by dividing the matrix
+rows equally between the threads. Each thread calculates separate elements
+of the output vector v, so no mutex is required for this step.
+
+The dot product was parallelised by giving each thread a separate partial
+sum. After all worker threads completed, the partial sums were combined by
+the main thread to obtain the final dot product.
